@@ -1,0 +1,445 @@
+:root {
+  --blush: #ffd7e6;
+  --rose: #ff6b9d;
+  --rose-deep: #e14b7c;
+  --wine: #7a2e46;
+  --cream: #fff6f9;
+  --ink: #4a2b38;
+  --gold: #e7b96b;
+  --shadow: rgba(180, 60, 100, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 20%, #ffe3ee 0%, transparent 55%),
+    radial-gradient(circle at 80% 30%, #ffd0e2 0%, transparent 50%),
+    radial-gradient(circle at 50% 90%, #ffe9f2 0%, transparent 60%),
+    linear-gradient(160deg, #fff6f9 0%, #ffe7f0 55%, #ffdcea 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ---------- Floating hearts ---------- */
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+  color: var(--rose);
+  opacity: 0;
+  animation: floatUp linear forwards;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(-110vh) rotate(360deg) scale(1.1); opacity: 0; }
+}
+
+/* ---------- Hero / envelope ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.hero.hidden {
+  opacity: 0;
+  transform: translateY(-40px);
+  pointer-events: none;
+  position: absolute;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(255, 107, 157, 0.35), transparent 70%);
+  filter: blur(20px);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.envelope-wrap {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+.envelope {
+  position: relative;
+  width: 260px;
+  height: 175px;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-8px) scale(1.03);
+}
+
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, var(--rose) 0%, var(--rose-deep) 100%);
+  border-radius: 10px;
+  box-shadow: 0 25px 50px var(--shadow);
+}
+
+.envelope-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background:
+    linear-gradient(45deg, transparent 49%, rgba(255,255,255,0.25) 50%, transparent 51%);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-top: 92px solid var(--rose-deep);
+  transform-origin: top;
+  z-index: 4;
+  transition: transform 0.6s ease, opacity 0.5s ease;
+}
+
+.envelope-letter {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  height: 120px;
+  background: var(--cream);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.6s ease;
+}
+
+.envelope-letter p {
+  font-family: "Great Vibes", cursive;
+  font-size: 1.6rem;
+  color: var(--rose-deep);
+}
+
+.letter-heart {
+  font-size: 2rem;
+  color: var(--rose);
+  animation: beat 1.2s ease-in-out infinite;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  opacity: 0;
+}
+
+.envelope.open .envelope-letter {
+  transform: translateY(-70px) scale(1.05);
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  50% { transform: scale(0.95); }
+}
+
+.open-hint {
+  margin-top: 40px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.4rem;
+  color: var(--wine);
+  animation: bob 2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* ---------- Letter content ---------- */
+.letter-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 80px 22px 40px;
+  opacity: 0;
+  transform: translateY(30px);
+  pointer-events: none;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.letter-content.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.letter-header {
+  text-align: center;
+  margin-bottom: 46px;
+}
+
+.eyebrow {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--rose-deep);
+  letter-spacing: 0.5px;
+}
+
+.letter-header h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  color: var(--wine);
+  line-height: 1.1;
+  margin: 6px 0;
+  text-shadow: 0 3px 18px rgba(225, 75, 124, 0.25);
+}
+
+.subtitle {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 22px;
+  padding: 34px 32px;
+  box-shadow: 0 18px 45px var(--shadow);
+}
+
+.message p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.28rem;
+  margin-bottom: 16px;
+}
+
+.message strong {
+  color: var(--rose-deep);
+}
+
+.signature {
+  text-align: right;
+  font-family: "Great Vibes", cursive;
+  font-size: 2rem !important;
+  color: var(--rose-deep);
+  margin-top: 10px;
+}
+
+/* ---------- Promises ---------- */
+.promises {
+  margin: 54px 0;
+  text-align: center;
+}
+
+.promises h2,
+.ask h2 {
+  font-family: "Great Vibes", cursive;
+  font-size: 2.6rem;
+  color: var(--wine);
+  margin-bottom: 26px;
+}
+
+.promise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+}
+
+.promise {
+  padding: 26px 18px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.promise:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 50px var(--shadow);
+}
+
+.promise-icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.promise h3 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  color: var(--rose-deep);
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+.promise p {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* ---------- Ask ---------- */
+.ask {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.ask > p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  margin-bottom: 24px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 40px;
+  padding: 14px 30px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+  color: #fff;
+  box-shadow: 0 12px 26px var(--shadow);
+}
+
+.btn-yes:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 18px 36px var(--shadow);
+}
+
+.btn-no {
+  background: #fff;
+  color: var(--rose-deep);
+  border: 2px solid var(--blush);
+}
+
+/* ---------- Overlay ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(122, 46, 70, 0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 20;
+  padding: 20px;
+}
+
+.overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay-card {
+  background: var(--cream);
+  border-radius: 26px;
+  padding: 46px 36px;
+  text-align: center;
+  max-width: 440px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.3);
+  transform: scale(0.85);
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.overlay.show .overlay-card {
+  transform: scale(1);
+}
+
+.big-heart {
+  font-size: 4rem;
+  color: var(--rose);
+  animation: beat 1.2s ease-in-out infinite;
+}
+
+.overlay-card h2 {
+  font-family: "Great Vibes", cursive;
+  font-size: 2.6rem;
+  color: var(--wine);
+  margin: 8px 0 12px;
+}
+
+.overlay-card p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.overlay-card .tiny {
+  font-size: 1rem;
+  color: var(--rose-deep);
+  margin-bottom: 24px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 24px;
+  font-size: 0.9rem;
+  color: var(--wine);
+}
+
+@media (max-width: 520px) {
+  .card { padding: 26px 22px; }
+  .message p { font-size: 1.15rem; }
+}

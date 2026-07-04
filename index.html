@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Chylle — I'm Sorry ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating hearts background -->
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <!-- Intro / envelope -->
+  <section class="hero" id="hero">
+    <div class="hero-glow"></div>
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body"></div>
+        <div class="envelope-letter">
+          <span class="letter-heart">♥</span>
+          <p>A letter for you</p>
+        </div>
+      </div>
+      <p class="open-hint">Tap the letter, Chylle 💌</p>
+    </div>
+  </section>
+
+  <!-- Main letter content -->
+  <main class="letter-content" id="letterContent">
+    <header class="letter-header">
+      <p class="eyebrow">To the girl who has my whole heart</p>
+      <h1>I'm Sorry, Chylle</h1>
+      <p class="subtitle">— from Amiel Kenth, with all of me</p>
+    </header>
+
+    <section class="message card">
+      <p>Hi my love,</p>
+      <p>
+        I've been sitting here trying to find the right words, because you deserve
+        so much more than a simple "sorry." But I'll start there anyway, from the
+        deepest, most honest part of me: <strong>I'm truly sorry.</strong>
+      </p>
+      <p>
+        I know I hurt you, and knowing that hurts me more than anything. You are
+        the person I never want to see in pain — especially not because of me. I've
+        replayed it over and over, and I understand now how much my words and
+        actions weighed on your heart.
+      </p>
+      <p>
+        You mean everything to me, Chylle. Your smile, your laugh, the way you make
+        even ordinary days feel warm — I don't ever want to take that for granted.
+        I promise to listen more, to be gentler, and to love you the way you deserve.
+      </p>
+      <p>
+        Please give me the chance to make it right. I'm not perfect, but my love for
+        you is real, and I'm willing to grow for you, with you.
+      </p>
+      <p class="signature">Forever yours,<br />Amiel Kenth ♥</p>
+    </section>
+
+    <section class="promises">
+      <h2>My promises to you</h2>
+      <div class="promise-grid">
+        <div class="promise card">
+          <span class="promise-icon">👂</span>
+          <h3>I'll listen</h3>
+          <p>Really listen — to your feelings, not just your words.</p>
+        </div>
+        <div class="promise card">
+          <span class="promise-icon">🤗</span>
+          <h3>I'll be patient</h3>
+          <p>With you, with us, with the little things that matter.</p>
+        </div>
+        <div class="promise card">
+          <span class="promise-icon">🌱</span>
+          <h3>I'll grow</h3>
+          <p>Into someone worthy of the love you give me.</p>
+        </div>
+        <div class="promise card">
+          <span class="promise-icon">💞</span>
+          <h3>I'll choose you</h3>
+          <p>Every single day, in every little moment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ask card">
+      <h2>So, my dearest Chylle...</h2>
+      <p>Will you forgive me?</p>
+      <div class="btn-row" id="btnRow">
+        <button class="btn btn-yes" id="yesBtn">Yes, I forgive you ♥</button>
+        <button class="btn btn-no" id="noBtn">Not yet...</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Forgiveness overlay -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="overlay-card">
+      <div class="big-heart">♥</div>
+      <h2>Thank you, my love</h2>
+      <p>You just made me the happiest person alive. I promise to cherish you, Chylle. 💖</p>
+      <p class="tiny">— Amiel Kenth</p>
+      <button class="btn btn-yes" id="closeOverlay">Read the letter again</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Made with love, for Chylle 🤍 · by Amiel Kenth</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
